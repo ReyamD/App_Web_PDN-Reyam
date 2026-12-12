@@ -1,0 +1,23 @@
+ {% extends "personas/base.html" %}
+
+{% block titulo %} Detalle Persona {% endblock %}
+
+ {% block extra_css %} {% endblock %}
+
+ {% block contenido %}
+
+ <div class="container fs-5" >
+        <h1 style="color: #0dcaf0" class="text-center text-decoration-underline">Detalle de Persona</h1>
+
+        <p><a href="{% url 'inicio' %}" class="btn btn-outline-secondary mt-4 fs-5">Regresar a Inicio </a></p>
+
+        <div class="mt-5 fs-4">
+          <p><strong>Id Persona:</strong> {{personas.id}}</p>
+          <p><strong>Nombre:</strong> {{personas.nombre}}</p>
+          <p><strong>Apellido:</strong> {{personas.apellido}}</p>
+          <p><strong>Edad:</strong> {{personas.edad}}</p>
+          <p><strong>Email:</strong> {{personas.email}}</p>
+          <p><strong>Domicilio:</strong> {{personas.domicilio}}</p>
+        </div>
+</div>
+{% endblock %}

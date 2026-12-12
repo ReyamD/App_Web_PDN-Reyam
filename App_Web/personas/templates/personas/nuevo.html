@@ -1,0 +1,23 @@
+{% extends "personas/base.html" %}
+
+{% block titulo %} Editar Persona {% endblock %}
+
+{% block extra_css %} {% endblock %}
+
+ {% block contenido %}
+<div class="container fs-5" >
+        <h1 style="color: #0dcaf0" class="text-center text-decoration-underline">Ingreso de Nueva Persona</h1>
+
+        <p><a href="bienvenido/" class="btn btn-outline-dark mt-3">Regresar a inicio</a></p>
+        <p><a href="{% url 'inicio' %}" class="btn btn-outline-dark mt-3">Regresar a Inicio Dinamico</a></p>
+
+        <form method="POST" class="fw-bold mt-5">
+            <table>
+                {{formaPersona}}
+            </table>
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-secondary col-2 mt-4">Enviar
+                <i class="fa-regular fa-paper-plane" style="color: rgb(79, 113, 171);"></i></button>
+        </form>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+ {% extends "domicilios/baseD.html" %}
+
+{% block titulo %} Editar Domicilio {% endblock %}
+
+ {% block extra_css %} {% endblock %}
+
+{% block contenido %}
+
+<div class="container fs-5" >
+
+        <p style="color: #0dcaf0" class="text-center text-decoration-underline fs-1">Edicion de Domicilio</p>
+
+        <p><a href="{% url 'inicio' %}" class="btn btn-outline-secondary mt-4">Regresar a Inicio Dinamico</a></p>
+
+        <form method="POST" class="fw-bold mt-5 fs-5">
+            <table>
+                {{formaDomicilio}}
+            </table>
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-secondary col-2 mt-4">Enviar
+                <i class="fa-regular fa-paper-plane" style="color: rgb(79, 113, 171);"></i></button>
+        </form>
+</div>
+{% endblock %}

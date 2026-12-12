@@ -1,0 +1,21 @@
+ {% extends "domicilios/baseD.html" %}
+
+{% block titulo %} Detalle Domicilio {% endblock %}
+
+ {% block extra_css %} {% endblock %}
+
+{% block contenido %}
+
+<div class="container fs-5" >
+        <h1 style="color: #0dcaf0" class="text-center text-decoration-underline">Detalle de Persona</h1>
+
+        <p><a href="{% url 'inicio' %}" class="btn btn-outline-secondary mt-4 fs-5">Regresar a Inicio </a></p>
+
+        <div class="mt-5 fs-4">
+          <p><strong>Id Domicilio:</strong> {{domicilios.id}}</p>
+          <p><strong>Calle:</strong> {{domicilios.calle}}</p>
+          <p><strong>No_Calle:</strong> {{domicilios.no_calle}}</p>
+          <p><strong>Pais:</strong> {{domicilios.pais}}</p>
+        </div>
+</div>
+{% endblock %}

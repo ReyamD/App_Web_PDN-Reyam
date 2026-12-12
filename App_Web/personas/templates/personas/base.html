@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- vimport ayuda a los cambios div-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <style>
+        form div, form p {margin-bottom: 18px; }
+        body, h1, table {font-family: "Times New Roman", serif; }
+    </style>
+    <title>{% block titulo %} bienvenido {% endblock %}</title>
+
+    {% block formato2 %}
+    <style>
+        .marco { border: 3px solid #0dcaf0; border-radius: 50px; margin: 90px; padding: 60px 400px; }
+    </style>
+    {% endblock %}
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid"><a class="navbar-brand" href="{% url 'inicio' %}">SAP</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav me-auto"><li class="nav-item">
+                <a class="nav-link {% if request.resolver_match.url_name == 'inicio' %}active{% endif %}"
+                   href="{% url 'inicio' %}">Personas</a></li>
+                <li class="nav-item">
+                   <a class="nav-link {% if request.resolver_match.url_name == 'nuevaPersona' %}active{% endif %}"
+                      href="{% url 'nuevaPersona' %}">Nueva Persona</a></li>
+                <li class="nav-item">
+                   <a class="nav-link {% if request.resolver_match.url_name == 'inicioDomicilio' %}active{% endif %}"
+                      href="{% url 'inicioDomicilio' %}">Domicilios</a></li>
+                <li class="nav-item">
+                   <a class="nav-link {% if request.resolver_match.url_name == 'nuevaDomicilio' %}active{% endif %}"
+                      href="{% url 'nuevaDomicilio' %}">Nuevo Domicilio</a></li>
+            </ul></div></div>
+</nav>
+<div class="marco">
+    {% block contenido %}{% endblock %}
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+</body>
+</html>
